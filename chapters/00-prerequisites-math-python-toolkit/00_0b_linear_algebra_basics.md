@@ -149,6 +149,65 @@ $$\begin{pmatrix}1&2\\3&4\end{pmatrix}\odot\begin{pmatrix}5&6\\7&8\end{pmatrix} 
 ⚛️ The $R_y(\theta)$ gate is a rotation matrix with angle $\theta/2$:
 $R_y(\theta) = \begin{pmatrix}\cos\frac\theta2 & -\sin\frac\theta2\\ \sin\frac\theta2 & \cos\frac\theta2\end{pmatrix}$ — that's why the infographic's qubit uses $\cos(\theta/2), \sin(\theta/2)$.
 
+## 7b. Linear transformation rules — what makes a map "linear"
+
+A **transformation** $T$ takes a vector in and gives a vector out. It is **linear** if it obeys exactly two rules:
+
+| Rule | Formula | In words |
+|---|---|---|
+| 1. Additivity | $T(u + v) = T(u) + T(v)$ | transforming a sum = summing the transforms |
+| 2. Homogeneity (scaling) | $T(c\,v) = c\,T(v)$ | scaling before = scaling after |
+
+Both together = the **superposition rule**:
+$$T(a\,u + b\,v) = a\,T(u) + b\,T(v)$$
+
+### What follows from the two rules
+1. **Zero stays zero:** $T(0) = 0$. (Quick test: if $T(0) \neq 0$, it's not linear.)
+2. **Grid lines stay straight, parallel and evenly spaced** — that's the picture of "linear" in the infographic.
+3. **Every linear map on $\mathbb{R}^n$ is a matrix**, and the matrix is built from where the basis vectors go:
+$$A = \Big[\ T(e_1)\ \Big|\ T(e_2)\ \Big|\ \cdots\ \Big] \quad (\text{column } k = T(e_k))$$
+So you only need to know what $T$ does to the basis vectors — linearity gives you everything else.
+4. **Doing two maps in a row = multiplying their matrices:** $T_2(T_1(v)) = (A_2A_1)v$ — rightmost happens first.
+5. **Undo exists only if no information is lost:** $T^{-1}$ exists $\Leftrightarrow \det A \neq 0$.
+
+### Linear or not? (classic exam questions)
+
+| Map | Linear? | Why |
+|---|---|---|
+| $f(x) = 3x$ | ✅ | both rules hold |
+| $f(x) = 3x + 1$ | ❌ (it's **affine**) | $f(0) = 1 \neq 0$ |
+| $f(v) = Wv$ | ✅ | any matrix |
+| $f(v) = Wv + b$ (a neural layer) | ❌ affine | bias shifts the origin |
+| rotation, reflection, projection | ✅ | all are matrices |
+| $f(x) = x^2$ | ❌ | $f(2\cdot1) = 4 \neq 2f(1) = 2$ |
+| $\operatorname{ReLU}(x)$ | ❌ | $\operatorname{ReLU}(-1) = 0 \neq -\operatorname{ReLU}(1) = -1$ |
+| softmax, LayerNorm | ❌ | exponentials / division by std |
+| a quantum gate $U$ | ✅ | always a matrix |
+| measurement probability $\|\langle x\|\psi\rangle\|^2$ | ❌ | it's a square |
+
+🤖 Trick: an affine map $Wx + b$ can be made linear by adding a constant 1 to the input: $\begin{pmatrix}W & b\end{pmatrix}\begin{pmatrix}x\\1\end{pmatrix}$ ("bias trick").
+
+### Matrix algebra rules (the ones you'll use daily)
+
+| Rule | Formula | Note |
+|---|---|---|
+| Associative | $(AB)C = A(BC)$ | lets you pre-multiply a whole circuit / chain of layers |
+| Distributive | $A(B + C) = AB + AC$ | |
+| **NOT commutative** | $AB \neq BA$ in general | order of gates / layers matters |
+| Identity | $AI = IA = A$ | |
+| Scalars commute | $A(cB) = c\,AB$ | |
+| Transpose of product | $(AB)^T = B^TA^T$ | order **reverses** |
+| Inverse of product | $(AB)^{-1} = B^{-1}A^{-1}$ | order reverses ("socks and shoes") |
+| Dagger of product | $(AB)^\dagger = B^\dagger A^\dagger$ | ⚛️ undoing a circuit = daggers in reverse order |
+| Determinant of product | $\det(AB) = \det A\cdot\det B$ | area factors multiply |
+| Shapes | $(m\times n)(n\times p) = (m\times p)$ | inner sizes must match |
+
+### ⚛️ Why linearity is a big deal in quantum computing
+- **Superposition principle:** $U(\alpha|0\rangle + \beta|1\rangle) = \alpha\,U|0\rangle + \beta\,U|1\rangle$. Know a gate on $|0\rangle$ and $|1\rangle$ and you know it on every state.
+- A gate acting on a superposition of $2^n$ basis states processes all of them in one step (but you still need interference to read out a useful answer — 00.4).
+- **No-cloning theorem** (Chapter 04) follows directly from linearity: a copy machine $|\psi\rangle \mapsto |\psi\rangle|\psi\rangle$ would have to be non-linear.
+- Quantum circuits can never add an activation function — non-linearity only enters through measurement (00.0c §6).
+
 ## 8. Determinant — how much area changes
 
 For a 2×2: $\det\begin{pmatrix}a&b\\c&d\end{pmatrix} = ad - bc$
@@ -244,4 +303,4 @@ print((W @ x + b).shape)          # (4,)  3 features → 4 outputs
 </details>
 
 ---
-⬅️ [00.0a Symbols](00_0a_symbols_cheatsheet.md) · ➡️ [00.0c Activation functions](00_0c_activation_functions.md)
+⬅️ [00.0a Symbols](00_0a_symbols_cheatsheet.md) · ➡️ [00.0c Activation functions](00_0c_activation_functions.md) · 🧠 [00.0d Linear algebra of Transformers](00_0d_transformer_linear_algebra.md)

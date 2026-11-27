@@ -75,7 +75,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
   <h1><span>The Math of Quantum Computing</span><br>in 6 visual steps</h1>
   <p class="big"><b>Big idea:</b> a quantum state is a <b>unit-length vector of complex numbers</b>; gates <b>rotate</b> it, qubits combine by <b>tensor product</b>, and measuring turns <b>|amplitude|² into probabilities</b>.</p>
   <nav class="pipeline">
-    <a href="#s0"><b>00.0</b>Foundations<br><i>symbols · Ax · f(z)</i></a>
+    <a href="#s0"><b>00.0</b>Foundations<br><i>symbols · Ax · f(z) · attention</i></a>
     <a href="#s1"><b>00.1</b>Complex numbers<br><i>amplitude = size + phase</i></a>
     <a href="#s2"><b>00.2</b>Vectors<br><i>state = unit vector</i></a>
     <a href="#s3"><b>00.3</b>Matrices<br><i>gate = rotation</i></a>
@@ -86,7 +86,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 
 <!-- ============ 00.0 FOUNDATIONS ============ -->
 <section id="s0">
-  <h2><span class="num" style="background:#e6e9f2">00.0</span>Foundations — symbols, matrix × vector, activation functions</h2>
+  <h2><span class="num" style="background:#e6e9f2">00.0</span>Foundations — symbols, matrix × vector, activations, attention</h2>
   <p class="why">Read these first. A neural-net layer <b>y = Wx + b</b> and a quantum gate <b>|ψ′⟩ = U|ψ⟩</b> are the <i>same operation</i>: matrix × vector. The difference: neural nets add a non-linear <b>activation</b>; quantum circuits can't.</p>
 
   <div class="card">
@@ -158,6 +158,42 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
         <h4>⚛️ The quantum neuron</h4>
         <div class="formula">$$|0\rangle\xrightarrow{R_y(x)}\xrightarrow{R_y(\theta)}\ \Rightarrow\ \langle Z\rangle=\cos(x+\theta)$$</div>
         <div class="ml">🧠 Gates are linear, so a circuit has no activation. The bend comes from encoding x as an <b>angle</b> (cos/sin) and from measuring (|·|²). Pick "quantum cos(x+θ)" in the plotter — it looks like tanh, range [−1, 1].</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card">
+      <h4>Transformer attention, step by step (00.0d) — edit the token vectors</h4>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <div>X = <span class="matrix" style="grid-template-columns:auto auto auto">
+          <span style="color:var(--muted);font-size:12px">the</span><input class="mi" id="x00" value="1"><input class="mi" id="x01" value="0">
+          <span style="color:var(--muted);font-size:12px">cat</span><input class="mi" id="x10" value="0"><input class="mi" id="x11" value="1">
+          <span style="color:var(--muted);font-size:12px">sat</span><input class="mi" id="x20" value="1"><input class="mi" id="x21" value="1"></span></div>
+        <div class="controls" style="margin:0;flex-direction:column;align-items:flex-start;gap:6px">
+          <label><input type="checkbox" id="acausal"> causal mask (GPT)</label>
+          <label><input type="checkbox" id="ascale" checked> divide by √d_k</label>
+          <label>temperature T <input id="atemp" type="range" min="0.2" max="3" step="0.05" value="1"> <b id="atv">1.00</b></label>
+        </div>
+      </div>
+      <svg id="attsvg" viewBox="0 0 520 170"></svg>
+      <div class="readout" id="attout"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>The formula & the shape rule</h4>
+        <div class="formula">$$\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\Big(\frac{QK^T}{\sqrt{d_k}}\Big)V$$</div>
+        <div class="formula">$$QK^T:\ (n\times d_k)(d_k\times n)=(n\times n)$$</div>
+        <div class="formula">$$AV:\ (n\times n)(n\times d_k)=(n\times d_k)$$</div>
+        <div style="font-size:14px">Here $W_Q=W_K=W_V=I$, so $Q=K=V=X$. Each row of A sums to 1 → each output is a <b>weighted average</b> of value vectors.</div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h4>Linear transformation rules (00.0b §7b)</h4>
+        <div class="formula">$$T(a\,u+b\,v)=a\,T(u)+b\,T(v)$$</div>
+        <div style="font-size:14px;line-height:1.7">
+          ✅ linear: $Wx$, rotation, projection, every quantum gate<br>
+          ❌ not: $Wx+b$ (affine), ReLU, softmax, LayerNorm, $|\cdot|^2$, $QK^T$ (quadratic in X)<br>
+          Order rules: $(AB)^T=B^TA^T,\ (AB)^{-1}=B^{-1}A^{-1},\ (AB)^\dagger=B^\dagger A^\dagger$
+        </div>
       </div>
     </div>
   </div>
@@ -569,6 +605,32 @@ function drawAct(){
 }
 ['az','ath'].forEach(i=>$(i).addEventListener('input',drawAct));
 drawMV();drawAct();
+// ---------- 00.0d attention ----------
+function drawAtt(){
+  const X=[[0,1],[0,1],[0,1]].map((_,i)=>[0,1].map(j=>parseFloat($(`x${i}${j}`).value)||0));
+  const T=+$('atemp').value;$('atv').textContent=T.toFixed(2);
+  const sc=$('ascale').checked?Math.sqrt(2):1,causal=$('acausal').checked,n=3;
+  const S=X.map(q=>X.map(k=>(q[0]*k[0]+q[1]*k[1])/sc/T));
+  const A=S.map((row,i)=>{const r=row.map((v,j)=>causal&&j>i?-Infinity:v);const m=Math.max(...r);const e=r.map(v=>v===-Infinity?0:Math.exp(v-m));const s=e.reduce((a,b)=>a+b,0);return e.map(v=>v/s)});
+  const O=A.map(r=>[0,1].map(j=>r.reduce((a,w,k)=>a+w*X[k][j],0)));
+  const svg=$('attsvg');svg.innerHTML='';const tok=['the','cat','sat'];
+  const heat=(M,x0,title,mx,fmt,isA)=>{el('text',{x:x0+66,y:14,fill:'#8d97b5','font-size':11,'text-anchor':'middle'},svg,title);
+    M.forEach((r,i)=>r.forEach((v,j)=>{const masked=causal&&j>i&&isA;const t=Math.max(0,Math.min(1,Math.abs(v)/mx));
+      el('rect',{x:x0+j*44,y:22+i*44,width:42,height:42,rx:5,fill:masked?'#1a1f33':`rgba(${isA?'79,209,197':'122,162,255'},${0.12+0.85*t})`,stroke:'#26304d'},svg);
+      el('text',{x:x0+j*44+21,y:22+i*44+26,fill:'#e6e9f2','font-size':11,'text-anchor':'middle',stroke:'#0b0f1a','stroke-width':3,'paint-order':'stroke'},svg,masked?'−∞→0':fmt(v))}));
+    tok.forEach((t,k)=>{el('text',{x:x0-4,y:22+k*44+26,fill:'#8d97b5','font-size':10,'text-anchor':'end'},svg,t)});};
+  const maxS=Math.max(...S.flat().map(Math.abs),1e-9);
+  heat(S,40,'① scores S = QKᵀ'+(sc>1?'/√2':'')+(T!==1?'/T':''),maxS,v=>v.toFixed(2),false);
+  el('text',{x:206,y:90,fill:'#f6ad55','font-size':12,'text-anchor':'middle'},svg,'softmax →');
+  heat(A,268,'② weights A (rows sum 1)',1,v=>v.toFixed(2),true);
+  el('text',{x:420,y:14,fill:'#8d97b5','font-size':11},svg,'③ output A·V');
+  O.forEach((r,i)=>el('text',{x:420,y:48+i*44,fill:'#4fd1c5','font-size':11},svg,`(${r[0].toFixed(2)}, ${r[1].toFixed(2)})`));
+  const r=A[2];
+  $('attout').textContent=`"sat" attends: the ${r[0].toFixed(3)} · cat ${r[1].toFixed(3)} · sat ${r[2].toFixed(3)}  (sum ${(r[0]+r[1]+r[2]).toFixed(3)})\noutput("sat") = ${r[0].toFixed(3)}·v_the + ${r[1].toFixed(3)}·v_cat + ${r[2].toFixed(3)}·v_sat = (${O[2][0].toFixed(3)}, ${O[2][1].toFixed(3)})\nlow T → sharper (near one-hot) · high T → flatter · no √d_k → scores too big as d grows`;
+}
+['x00','x01','x10','x11','x20','x21','atemp','acausal','ascale'].forEach(i=>$(i).addEventListener('input',drawAtt));
+drawAtt();
+
 
 drawComplex();drawVec();drawGates();drawTensor();drawGrowth();runShots();drawInterf();
 </script>
