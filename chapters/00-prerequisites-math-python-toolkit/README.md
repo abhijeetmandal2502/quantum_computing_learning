@@ -1,6 +1,6 @@
 # Chapter 00 — Prerequisites — Math & Python Toolkit
 
-**Level:** 🟢 Beginner · **Time:** 1 week · **Status:** ⬜ Not started
+**Level:** 🟢 Beginner · **Time:** 1 week · **Status:** 🟨 In progress — notes & infographic ready
 
 🎯 **Goal:** Build the math and coding base every later chapter leans on.
 
@@ -22,7 +22,10 @@
 | File | Purpose |
 |---|---|
 | `README.md` | This overview + progress checklist |
-| `notes.md` | Your learning notes (per sub-chapter) |
-| `infographic.html` | Visual summary of the chapter (add when ready) |
-| `code/` | Notebooks & scripts |
+| `notes.md` | Index of sub-chapter notes |
+| `00_1_…` → `00_5_…md` | One notes file per sub-chapter |
+| `infographic.html` | Interactive visual summary of 00.1–00.5 |
+| `code/00_math_toolkit.py` | Runnable checks + 1-qubit simulator |
 | `assets/` | Images, diagrams, exports |
+
+> Sub-chapters are ticked when **you** finish studying them — material for 00.1–00.6 is ready.

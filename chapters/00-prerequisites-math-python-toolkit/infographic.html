@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 00 · The Math of Quantum Computing — Infographic</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+:root{
+  --bg:#0b0f1a;--panel:#121829;--panel2:#182038;--line:#26304d;--text:#e6e9f2;--muted:#8d97b5;
+  --c1:#7aa2ff;--c2:#4fd1c5;--c3:#f6ad55;--c4:#f687b3;--c5:#b794f4;--good:#68d391;--bad:#fc8181;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--c1)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+header{padding:28px 0 8px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:14px 0 10px}
+h1 span{background:linear-gradient(90deg,var(--c1),var(--c2),var(--c5));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{font-size:19px;color:#c9d0e6;max-width:780px}
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:26px 0 10px}
+.pipeline a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative;transition:.15s}
+.pipeline a:hover{transform:translateY(-2px);border-color:var(--c1)}
+.pipeline b{display:block;font-size:13px;color:var(--muted)}
+.pipeline i{font-style:normal;font-size:12px;color:var(--muted)}
+.pipeline a:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--muted);z-index:2}
+section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0;scroll-margin-top:12px}
+section h2{margin:0 0 4px;font-size:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.num{font-size:13px;border-radius:8px;padding:2px 8px;color:#0b0f1a;font-weight:700}
+.why{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.grid>*{min-width:0}
+.formula{overflow-x:auto;overflow-y:hidden}
+#growth{max-height:140px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+svg{width:100%;height:auto;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:14px}
+.controls label{display:flex;align-items:center;gap:8px}
+input[type=range]{accent-color:var(--c1);width:140px}
+button{background:#232c48;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font:600 14px system-ui;cursor:pointer}
+button:hover{border-color:var(--c1)}
+button.on{background:var(--c1);color:#0b0f1a}
+.readout{font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0d1222;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap}
+.pill{display:inline-block;font-size:12px;border-radius:99px;padding:2px 9px;margin:2px 4px 2px 0;border:1px solid var(--line);color:var(--muted)}
+.ml{border-left:3px solid var(--c2);padding:6px 12px;margin:12px 0;color:#c9d0e6;background:rgba(79,209,197,.06);border-radius:0 8px 8px 0}
+.warn{border-left:3px solid var(--bad);padding:6px 12px;margin:12px 0;background:rgba(252,129,129,.06);border-radius:0 8px 8px 0}
+.formula{margin:6px 0;overflow-x:auto}
+.bars{display:flex;gap:10px;align-items:flex-end;height:130px;margin-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font:12px ui-monospace,monospace;color:var(--muted)}
+.bar div{width:100%;border-radius:6px 6px 0 0;transition:height .25s}
+.matrix{display:inline-grid;gap:2px 14px;font:15px ui-monospace,monospace;padding:4px 10px;border-left:2px solid var(--muted);border-right:2px solid var(--muted);border-radius:6px;vertical-align:middle}
+.mistakes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.mistakes div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.mistakes b{color:var(--bad)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(122,162,255,.15),rgba(183,148,244,.15));border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr 1fr}.pipeline a::after{display:none}}
+@media print{body{background:#fff;color:#000}section,.card,.mistakes div{background:#fff;border-color:#bbb}.controls,button{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="tag">Chapter 00 · Prerequisites · 🟢 Beginner</span>
+  <h1><span>The Math of Quantum Computing</span><br>in 5 visual steps</h1>
+  <p class="big"><b>Big idea:</b> a quantum state is a <b>unit-length vector of complex numbers</b>; gates <b>rotate</b> it, qubits combine by <b>tensor product</b>, and measuring turns <b>|amplitude|² into probabilities</b>.</p>
+  <nav class="pipeline">
+    <a href="#s1"><b>00.1</b>Complex numbers<br><i>amplitude = size + phase</i></a>
+    <a href="#s2"><b>00.2</b>Vectors<br><i>state = unit vector</i></a>
+    <a href="#s3"><b>00.3</b>Matrices<br><i>gate = rotation</i></a>
+    <a href="#s4"><b>00.4</b>Tensor product<br><i>n qubits → 2ⁿ</i></a>
+    <a href="#s5"><b>00.5</b>Born rule<br><i>P = |amp|²</i></a>
+  </nav>
+</header>
+
+<!-- ============ 00.1 ============ -->
+<section id="s1">
+  <h2><span class="num" style="background:var(--c1)">00.1</span>Complex numbers — amplitude = size + phase</h2>
+  <p class="why">Each qubit amplitude is a point on the complex plane. Its <b>length</b> sets probability; its <b>angle</b> (phase) controls interference.</p>
+  <div class="grid">
+    <div class="card">
+      <h4>Drag the sliders: z = r·e<sup>iθ</sup></h4>
+      <svg id="cplx" viewBox="-160 -160 320 320"></svg>
+      <div class="controls">
+        <label>r <input id="cr" type="range" min="0.2" max="1.4" step="0.01" value="1"></label>
+        <label>θ <input id="ct" type="range" min="0" max="360" step="1" value="53"></label>
+        <label><input id="cconj" type="checkbox" checked> show z*</label>
+      </div>
+      <div class="readout" id="cout"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>Key formulas</h4>
+        <div class="formula">$$z=a+bi = r e^{i\theta}$$</div>
+        <div class="formula">$$e^{i\theta}=\cos\theta+i\sin\theta$$</div>
+        <div class="formula">$$z^*=a-bi,\qquad |z|^2=z z^* = a^2+b^2$$</div>
+        <div class="formula">$$r_1e^{i\theta_1}\cdot r_2e^{i\theta_2}=r_1r_2\,e^{i(\theta_1+\theta_2)}$$</div>
+        <span class="pill">multiply = scale + rotate</span><span class="pill">e^{iθ} lives on the unit circle</span>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h4>Why phase matters: interference</h4>
+        <svg viewBox="0 0 300 92">
+          <g font-family="ui-monospace,monospace" font-size="12" fill="#e6e9f2">
+            <text x="0" y="18">½ + ½</text><text x="120" y="18" fill="#68d391">= 1  constructive</text>
+            <rect x="0" y="26" width="60" height="8" rx="3" fill="#7aa2ff"/><rect x="62" y="26" width="60" height="8" rx="3" fill="#7aa2ff"/>
+            <text x="0" y="60">½ + ½e^{iπ}</text><text x="120" y="60" fill="#fc8181">= 0  destructive</text>
+            <rect x="0" y="68" width="60" height="8" rx="3" fill="#7aa2ff"/><rect x="0" y="80" width="60" height="8" rx="3" fill="#f687b3"/>
+          </g>
+        </svg>
+        <div class="ml">🧠 Same sizes, opposite phase → they cancel. Every quantum speed-up is built on this.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 00.2 ============ -->
+<section id="s2">
+  <h2><span class="num" style="background:var(--c2)">00.2</span>Vectors & inner products — a state is a unit vector</h2>
+  <p class="why">A qubit is $|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$ with $|\alpha|^2+|\beta|^2=1$. The inner product with a basis vector gives that outcome's amplitude.</p>
+  <div class="grid">
+    <div class="card">
+      <h4>Rotate the state, watch its projections (real-amplitude slice)</h4>
+      <svg id="vec" viewBox="-150 -150 300 300"></svg>
+      <div class="controls">
+        <label>angle <input id="va" type="range" min="0" max="360" step="1" value="30"></label>
+        <button id="vZ" class="on">Z basis {|0⟩,|1⟩}</button><button id="vX">X basis {|+⟩,|−⟩}</button>
+      </div>
+      <div class="readout" id="vout"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>Key formulas</h4>
+        <div class="formula">$$\langle u|v\rangle=\sum_k u_k^*\,v_k=u^\dagger v$$</div>
+        <div class="formula">$$\|v\|=\sqrt{\langle v|v\rangle},\qquad |\psi\rangle=\frac{v}{\|v\|}$$</div>
+        <div class="formula">$$\alpha=\langle 0|\psi\rangle,\quad P(\varphi)=|\langle\varphi|\psi\rangle|^2$$</div>
+        <span class="pill">conjugate the first vector</span><span class="pill">⟨u|v⟩=0 ⇒ orthogonal</span>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h4>Linear algebra ↔ Dirac notation</h4>
+        <table style="width:100%;font-size:14px;border-collapse:collapse">
+          <tr><td>column vector v</td><td>$|v\rangle$ ket</td></tr>
+          <tr><td>conj. row v†</td><td>$\langle v|$ bra</td></tr>
+          <tr><td>u†v</td><td>$\langle u|v\rangle$ inner</td></tr>
+          <tr><td>u v†</td><td>$|u\rangle\langle v|$ outer (matrix)</td></tr>
+        </table>
+        <div class="ml">🧠 ML analogy: like cosine similarity between embeddings — but complex, conjugated, and the state must have length exactly 1.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 00.3 ============ -->
+<section id="s3">
+  <h2><span class="num" style="background:var(--c3)">00.3</span>Matrices — gates are unitary, observables are Hermitian</h2>
+  <p class="why">Click gates to build a circuit from $|0\rangle$. Each one is a unitary matrix ($U^\dagger U=I$): it rotates the state but never changes its length.</p>
+  <div class="grid">
+    <div class="card">
+      <h4>Mini circuit lab (starts in |0⟩)</h4>
+      <div class="controls" style="margin:0 0 10px">
+        <button data-g="X">X</button><button data-g="Y">Y</button><button data-g="Z">Z</button>
+        <button data-g="H">H</button><button data-g="S">S</button><button data-g="T">T</button>
+        <button id="greset" style="margin-left:auto">reset</button>
+      </div>
+      <svg id="circ" viewBox="0 0 420 60"></svg>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:8px">
+        <div><div style="font-size:12px;color:var(--muted)">last gate</div><div id="gmat"></div></div>
+        <div style="flex:1;min-width:180px"><div class="bars" id="gbars" style="height:100px"></div></div>
+      </div>
+      <div class="readout" id="gout"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>Two kinds of matrices</h4>
+        <div class="formula"><b style="color:var(--c3)">Unitary → gates</b> $$U^\dagger U=I\ \Rightarrow\ \|U\psi\|=\|\psi\|,\ \ U^{-1}=U^\dagger$$</div>
+        <div class="formula"><b style="color:var(--c5)">Hermitian → observables</b> $$A^\dagger=A\ \Rightarrow\ \text{real eigenvalues}$$</div>
+        <div class="formula">$$A v=\lambda v,\qquad \langle A\rangle=\langle\psi|A|\psi\rangle=\sum_k\lambda_k P(\lambda_k)$$</div>
+        <span class="pill">outcome = an eigenvalue</span><span class="pill">circuit A→B→C = C·B·A</span>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h4>Eigen-pairs you'll use everywhere</h4>
+        <table style="width:100%;font-size:14px;border-collapse:collapse">
+          <tr><td><b>Z</b></td><td>+1 ↔ $|0\rangle$</td><td>−1 ↔ $|1\rangle$</td></tr>
+          <tr><td><b>X</b></td><td>+1 ↔ $|+\rangle$</td><td>−1 ↔ $|-\rangle$</td></tr>
+          <tr><td><b>Y</b></td><td>+1 ↔ $|{+i}\rangle$</td><td>−1 ↔ $|{-i}\rangle$</td></tr>
+        </table>
+        <div class="ml">🧠 ML analogy: a layer with only a weight matrix and no activation — quantum evolution is purely linear. In QML the model's "output" is usually ⟨Z⟩ ∈ [−1, 1].</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 00.4 ============ -->
+<section id="s4">
+  <h2><span class="num" style="background:var(--c4)">00.4</span>Tensor products — n qubits live in 2ⁿ dimensions</h2>
+  <p class="why">Combine qubits with ⊗: each entry of the left vector multiplies the whole right vector. Some 2-qubit states can't be split back apart — they're <b>entangled</b>.</p>
+  <div class="grid">
+    <div class="card">
+      <h4>Build a 2-qubit state</h4>
+      <div class="controls" style="margin-top:0">
+        <label>qubit A angle <input id="ta" type="range" min="0" max="180" step="1" value="0"></label>
+        <label>qubit B angle <input id="tb" type="range" min="0" max="180" step="1" value="90"></label>
+        <button id="tbell">Bell state (H + CNOT)</button>
+      </div>
+      <svg id="tens" viewBox="0 0 420 190"></svg>
+      <div class="readout" id="tout"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>Key formulas</h4>
+        <div class="formula">$$\begin{pmatrix}a_0\\a_1\end{pmatrix}\otimes\begin{pmatrix}b_0\\b_1\end{pmatrix}=\begin{pmatrix}a_0b_0\\a_0b_1\\a_1b_0\\a_1b_1\end{pmatrix}$$</div>
+        <div class="formula">$$|\Phi^+\rangle=\tfrac{1}{\sqrt2}(|00\rangle+|11\rangle)\ \ \text{(entangled)}$$</div>
+        <div class="formula">Product test: $\ c_{00}c_{11}-c_{01}c_{10}=0$</div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h4>Exponential growth: amplitudes to store</h4>
+        <label style="font-size:14px">n = <b id="nval">30</b> qubits <input id="nq" type="range" min="1" max="60" value="30"></label>
+        <svg id="growth" viewBox="0 0 320 120"></svg>
+        <div class="readout" id="nout"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 00.5 ============ -->
+<section id="s5">
+  <h2><span class="num" style="background:var(--c5)">00.5</span>Probability & the Born rule — you only ever get samples</h2>
+  <p class="why">Measuring gives outcome $x$ with probability $|c_x|^2$, then the state collapses. Hardware returns <b>shots</b>, so every number you see is an estimate.</p>
+  <div class="grid">
+    <div class="card">
+      <h4>Run shots: |ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩</h4>
+      <div class="controls" style="margin-top:0">
+        <label>θ <input id="bt" type="range" min="0" max="180" step="1" value="60"></label>
+        <label>shots <select id="bn"><option>10</option><option selected>100</option><option>1000</option><option>10000</option></select></label>
+        <button id="brun">▶ run</button>
+      </div>
+      <div class="bars" id="bbars"></div>
+      <div class="readout" id="bout"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>Key formulas</h4>
+        <div class="formula">$$P(x)=|c_x|^2=|\langle x|\psi\rangle|^2$$</div>
+        <div class="formula">$$\langle Z\rangle=P(0)-P(1),\qquad \text{SE}=\sqrt{\frac{1-\langle Z\rangle^2}{N}}$$</div>
+        <span class="pill">4× shots → ½ error</span><span class="pill">phase invisible in one basis</span>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h4>Interference lab: H → phase φ → H</h4>
+        <label style="font-size:14px">φ <input id="ip" type="range" min="0" max="360" value="0"> <b id="ipv">0°</b></label>
+        <div class="bars" id="ibars" style="height:90px"></div>
+        <div class="ml">🧠 A classical coin flipped twice stays 50/50. Here, φ=0 gives 100% |0⟩ and φ=180° gives 100% |1⟩ — paths cancel. Born rule ≈ softmax, except amplitudes can cancel <i>before</i> squaring.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ mistakes ============ -->
+<section>
+  <h2>⚠️ Common mistakes</h2>
+  <div class="mistakes">
+    <div><b>z² instead of |z|²</b><br>Probability is <code>abs(z)**2</code>. <code>z**2</code> is complex and meaningless here.</div>
+    <div><b>np.dot for states</b><br>It doesn't conjugate. Use <code>np.vdot(u, v)</code> or <code>u.conj() @ v</code>.</div>
+    <div><b>Gate order</b><br>Circuit A → B → C is the matrix product C·B·A (right to left).</div>
+    <div><b>Qiskit bit order</b><br>Qiskit is little-endian: qubit 0 is the <i>rightmost</i> bit in "01".</div>
+    <div><b>"2ⁿ answers at once"</b><br>Measurement returns only n bits. Algorithms need interference to make the right answer likely.</div>
+    <div><b>Trusting one run</b><br>Shot noise is ~1/√N. 100 shots ≈ ±0.1 on ⟨Z⟩.</div>
+  </div>
+</section>
+
+<div class="next">
+  <div><div style="color:var(--muted);font-size:13px">NEXT</div><b>Chapter 01 — Why Quantum?</b> then <b>02.1–02.2 Dirac notation & the qubit</b> (same maths, new notation)</div>
+  <a href="../01-why-quantum-from-classical-bits/README.md">Go to Chapter 01 →</a>
+</div>
+
+<footer>Chapter 00 · Prerequisites — Math & Python Toolkit · Last updated 2026-11-28 · <a href="../../README.md">Back to course README</a> · Notes: <a href="notes.md">notes.md</a> · Code: <a href="code/00_math_toolkit.py">00_math_toolkit.py</a></footer>
+</div>
+
+<script>
+// ---------- tiny complex helpers ----------
+const C=(re,im=0)=>({re,im});
+const add=(a,b)=>C(a.re+b.re,a.im+b.im), mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);
+const abs2=a=>a.re*a.re+a.im*a.im, cis=t=>C(Math.cos(t),Math.sin(t));
+const fmt=(a,d=3)=>{const r=+a.re.toFixed(d),i=+a.im.toFixed(d);if(Math.abs(i)<1e-9)return `${r}`;if(Math.abs(r)<1e-9)return `${i}i`;return `${r}${i<0?'−':'+'}${Math.abs(i)}i`};
+const deg=r=>r*180/Math.PI, rad=d=>d*Math.PI/180;
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;parent&&parent.appendChild(e);return e}
+function arrowDefs(svg){const d=el('defs',{},svg);[['a1','#7aa2ff'],['a2','#f687b3'],['a3','#4fd1c5'],['a4','#f6ad55']].forEach(([id,c])=>{const m=el('marker',{id,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'},d);el('path',{d:'M0,0 L10,5 L0,10 z',fill:c},m)})}
+function bars(container,items){container.innerHTML='';items.forEach(([label,val,color,txt])=>{const b=document.createElement('div');b.className='bar';const f=document.createElement('div');f.style.height=Math.max(1,val*100)+'%';f.style.background=color;b.appendChild(f);const t=document.createElement('span');t.textContent=label;b.appendChild(t);const v=document.createElement('span');v.textContent=txt??val.toFixed(3);v.style.color='#e6e9f2';b.insertBefore(v,f);container.appendChild(b)})}
+
+// ---------- 00.1 complex plane ----------
+function drawComplex(){
+  const svg=$('cplx');svg.innerHTML='';arrowDefs(svg);
+  const S=100,r=+$('cr').value,t=rad(+$('ct').value);
+  for(let k=-1;k<=1;k+=.5){el('line',{x1:k*S,y1:-150,x2:k*S,y2:150,stroke:'#1c2440'},svg);el('line',{x1:-150,y1:k*S,x2:150,y2:k*S,stroke:'#1c2440'},svg)}
+  el('line',{x1:-150,y1:0,x2:150,y2:0,stroke:'#3a4466'},svg);el('line',{x1:0,y1:-150,x2:0,y2:150,stroke:'#3a4466'},svg);
+  el('circle',{cx:0,cy:0,r:S,fill:'none',stroke:'#4fd1c5','stroke-dasharray':'4 4',opacity:.6},svg);
+  el('text',{x:142,y:-6,fill:'#8d97b5','font-size':11,'text-anchor':'end'},svg,'Re');el('text',{x:6,y:-140,fill:'#8d97b5','font-size':11},svg,'Im');
+  [['1',S,14],['i',6,-S-4],['−1',-S-14,14],['−i',6,S+14]].forEach(([s,x,y])=>el('text',{x,y,fill:'#4fd1c5','font-size':11},svg,s));
+  const x=r*Math.cos(t)*S,y=-r*Math.sin(t)*S;
+  el('line',{x1:x,y1:0,x2:x,y2:y,stroke:'#f6ad55','stroke-dasharray':'3 3'},svg);
+  el('line',{x1:0,y1:y,x2:x,y2:y,stroke:'#b794f4','stroke-dasharray':'3 3'},svg);
+  const big=t>Math.PI?1:0;el('path',{d:`M 28 0 A 28 28 0 ${big} 0 ${28*Math.cos(t)} ${-28*Math.sin(t)}`,fill:'none',stroke:'#f6ad55'},svg);
+  el('text',{x:34*Math.cos(t/2)+4,y:-34*Math.sin(t/2),fill:'#f6ad55','font-size':12},svg,'θ');
+  if($('cconj').checked){el('line',{x1:0,y1:0,x2:x,y2:-y,stroke:'#f687b3','stroke-width':2,'stroke-dasharray':'5 4','marker-end':'url(#a2)'},svg);el('text',{x:x+6,y:-y+14,fill:'#f687b3','font-size':12},svg,'z*')}
+  el('line',{x1:0,y1:0,x2:x,y2:y,stroke:'#7aa2ff','stroke-width':3,'marker-end':'url(#a1)'},svg);
+  el('text',{x:x+6,y:y-6,fill:'#7aa2ff','font-size':13,'font-weight':700},svg,'z');
+  const a=r*Math.cos(t),b=r*Math.sin(t);
+  $('cout').textContent=`rectangular  z = ${a.toFixed(3)} ${b<0?'−':'+'} ${Math.abs(b).toFixed(3)}i\nexponential  z = ${r.toFixed(2)}·e^{i·${(+$('ct').value)}°}\nconjugate    z* = ${a.toFixed(3)} ${b<0?'+':'−'} ${Math.abs(b).toFixed(3)}i\nmodulus²     |z|² = z·z* = ${(r*r).toFixed(3)}   ← "probability" part`;
+}
+['cr','ct','cconj'].forEach(i=>$(i).addEventListener('input',drawComplex));
+
+// ---------- 00.2 vectors ----------
+let vBasis='Z';
+function drawVec(){
+  const svg=$('vec');svg.innerHTML='';arrowDefs(svg);
+  const S=110,t=rad(+$('va').value),a=Math.cos(t),b=Math.sin(t);
+  el('circle',{cx:0,cy:0,r:S,fill:'none',stroke:'#26304d'},svg);
+  const basis=vBasis==='Z'?[[1,0,'|0⟩'],[0,1,'|1⟩']]:[[Math.SQRT1_2,Math.SQRT1_2,'|+⟩'],[Math.SQRT1_2,-Math.SQRT1_2,'|−⟩']];
+  const cols=['#4fd1c5','#f6ad55'];const amps=[];
+  basis.forEach(([u,v,l],k)=>{
+    el('line',{x1:-u*S*1.25,y1:v*S*1.25,x2:u*S*1.25,y2:-v*S*1.25,stroke:cols[k],opacity:.35},svg);
+    el('text',{x:u*S*1.18+4,y:-v*S*1.18-4,fill:cols[k],'font-size':13,'font-weight':700},svg,l);
+    const p=a*u+b*v;amps.push(p);
+    el('line',{x1:a*S,y1:-b*S,x2:p*u*S,y2:-p*v*S,stroke:cols[k],'stroke-dasharray':'3 3'},svg);
+    el('line',{x1:0,y1:0,x2:p*u*S,y2:-p*v*S,stroke:cols[k],'stroke-width':5,opacity:.8,'stroke-linecap':'round'},svg);
+  });
+  el('line',{x1:0,y1:0,x2:a*S,y2:-b*S,stroke:'#7aa2ff','stroke-width':3,'marker-end':'url(#a1)'},svg);
+  el('text',{x:a*S*1.05+4,y:-b*S*1.05,fill:'#7aa2ff','font-size':14,'font-weight':700},svg,'|ψ⟩');
+  const L=basis.map(x=>x[2]);
+  $('vout').textContent=`|ψ⟩ = (${a.toFixed(3)}, ${b.toFixed(3)})   ‖ψ‖ = 1\n${L[0]}: amplitude ⟨${L[0].slice(1,-1)}|ψ⟩ = ${amps[0].toFixed(3)} → P = ${(amps[0]**2).toFixed(3)}\n${L[1]}: amplitude ⟨${L[1].slice(1,-1)}|ψ⟩ = ${amps[1].toFixed(3)} → P = ${(amps[1]**2).toFixed(3)}\nsum of P = ${(amps[0]**2+amps[1]**2).toFixed(3)}  (always 1)`;
+}
+$('va').addEventListener('input',drawVec);
+$('vZ').onclick=()=>{vBasis='Z';$('vZ').classList.add('on');$('vX').classList.remove('on');drawVec()};
+$('vX').onclick=()=>{vBasis='X';$('vX').classList.add('on');$('vZ').classList.remove('on');drawVec()};
+
+// ---------- 00.3 gates ----------
+const s2=Math.SQRT1_2;
+const G={X:[[C(0),C(1)],[C(1),C(0)]],Y:[[C(0),C(0,-1)],[C(0,1),C(0)]],Z:[[C(1),C(0)],[C(0),C(-1)]],H:[[C(s2),C(s2)],[C(s2),C(-s2)]],S:[[C(1),C(0)],[C(0),C(0,1)]],T:[[C(1),C(0)],[C(0),cis(Math.PI/4)]]};
+let gState=[C(1),C(0)],gSeq=[];
+function applyG(g){const M=G[g];gState=[add(mul(M[0][0],gState[0]),mul(M[0][1],gState[1])),add(mul(M[1][0],gState[0]),mul(M[1][1],gState[1]))];gSeq.push(g);drawGates()}
+function drawGates(){
+  const svg=$('circ');svg.innerHTML='';
+  el('text',{x:2,y:35,fill:'#8d97b5','font-size':14},svg,'|0⟩');
+  el('line',{x1:30,y1:30,x2:410,y2:30,stroke:'#8d97b5'},svg);
+  gSeq.slice(-9).forEach((g,i)=>{const x=42+i*40;el('rect',{x,y:12,width:32,height:36,rx:6,fill:'#232c48',stroke:'#f6ad55'},svg);el('text',{x:x+16,y:36,fill:'#f6ad55','font-size':16,'font-weight':700,'text-anchor':'middle'},svg,g)});
+  if(gSeq.length>9)el('text',{x:404,y:56,fill:'#8d97b5','font-size':10,'text-anchor':'end'},svg,`(+${gSeq.length-9} earlier)`);
+  const last=gSeq[gSeq.length-1];
+  $('gmat').innerHTML=last?`<span style="font:700 15px ui-monospace">${last} = </span><span class="matrix" style="grid-template-columns:auto auto">${G[last].flat().map(c=>`<span>${fmt(c,2)}</span>`).join('')}</span>`:'<span style="color:var(--muted);font-size:14px">click a gate</span>';
+  const p0=abs2(gState[0]),p1=abs2(gState[1]);
+  bars($('gbars'),[['P(0)',p0,'#4fd1c5'],['P(1)',p1,'#f6ad55']]);
+  $('gout').textContent=`state = (${fmt(gState[0])}) |0⟩ + (${fmt(gState[1])}) |1⟩\n‖ψ‖² = ${(p0+p1).toFixed(3)}  ← unitary keeps length 1\n⟨Z⟩ = P(0) − P(1) = ${(p0-p1).toFixed(3)}\ncircuit ${gSeq.join(' → ')||'(empty)'}  =  matrix ${[...gSeq].reverse().join('·')||'I'} acting on |0⟩`;
+}
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>applyG(b.dataset.g));
+$('greset').onclick=()=>{gState=[C(1),C(0)];gSeq=[];drawGates()};
+
+// ---------- 00.4 tensor ----------
+let tBell=false;
+function drawTensor(){
+  const svg=$('tens');svg.innerHTML='';
+  let A,B,c;
+  if(tBell){c=[s2,0,0,s2];A=B=null}
+  else{const ta=rad(+$('ta').value),tb=rad(+$('tb').value);A=[Math.cos(ta/2),Math.sin(ta/2)];B=[Math.cos(tb/2),Math.sin(tb/2)];c=[A[0]*B[0],A[0]*B[1],A[1]*B[0],A[1]*B[1]]}
+  const lbl=['|00⟩','|01⟩','|10⟩','|11⟩'],col=['#7aa2ff','#4fd1c5','#f6ad55','#f687b3'];
+  if(A){
+    [['A',A,20],['B',B,100]].forEach(([n,v,x])=>{el('text',{x:x+16,y:16,fill:'#8d97b5','font-size':12,'text-anchor':'middle'},svg,'qubit '+n);v.forEach((val,k)=>{el('rect',{x,y:24+k*34,width:32,height:28,rx:5,fill:'#232c48',stroke:'#3a4466'},svg);el('text',{x:x+16,y:43+k*34,fill:'#e6e9f2','font-size':11,'text-anchor':'middle'},svg,val.toFixed(2))})});
+    el('text',{x:72,y:62,fill:'#f687b3','font-size':22,'text-anchor':'middle'},svg,'⊗');
+    el('text',{x:150,y:62,fill:'#8d97b5','font-size':20},svg,'=');
+  } else {
+    el('text',{x:10,y:40,fill:'#f687b3','font-size':14},svg,'H on A, then CNOT');
+    el('text',{x:10,y:62,fill:'#8d97b5','font-size':12},svg,'cannot be written as A ⊗ B');
+  }
+  c.forEach((v,k)=>{const y=14+k*42,w=v*v*200;
+    el('text',{x:178,y:y+20,fill:col[k],'font-size':13,'font-weight':700},svg,lbl[k]);
+    el('rect',{x:220,y:y+4,width:200,height:24,rx:5,fill:'#0d1222',stroke:'#26304d'},svg);
+    el('rect',{x:220,y:y+4,width:Math.max(0,w),height:24,rx:5,fill:col[k],opacity:.85},svg);
+    el('text',{x:226,y:y+21,fill:'#e6e9f2','font-size':12,'font-weight':700,stroke:'#0b0f1a','stroke-width':3,'paint-order':'stroke'},svg,`amp ${v.toFixed(3)}  P ${(v*v).toFixed(3)}`);
+  });
+  const det=c[0]*c[3]-c[1]*c[2],ent=Math.abs(det)>1e-6;
+  $('tout').innerHTML=`det(c₀₀c₁₁ − c₀₁c₁₀) = ${det.toFixed(3)}  →  <b style="color:${ent?'#f687b3':'#68d391'}">${ent?'ENTANGLED':'product (separable) state'}</b>${tBell?'\nmeasure qubit A → you instantly know qubit B (00 or 11 only)':''}`;
+}
+['ta','tb'].forEach(i=>$(i).addEventListener('input',()=>{tBell=false;$('tbell').classList.remove('on');drawTensor()}));
+$('tbell').onclick=()=>{tBell=!tBell;$('tbell').classList.toggle('on',tBell);drawTensor()};
+function drawGrowth(){
+  const n=+$('nq').value;$('nval').textContent=n;const svg=$('growth');svg.innerHTML='';
+  const max=60;for(let k=1;k<=max;k++){const h=k/max*100,x=(k-1)*5.3;el('rect',{x,y:105-h,width:4,height:h,fill:k<=n?(k>45?'#fc8181':'#b794f4'):'#1c2440'},svg)}
+  el('text',{x:0,y:118,fill:'#8d97b5','font-size':9},svg,'log scale: each bar = 2× the previous');
+  const amps=2**n,bytes=amps*16,u=[['B',1],['KB',1e3],['MB',1e6],['GB',1e9],['TB',1e12],['PB',1e15],['EB',1e18],['ZB',1e21]];let [un,dv]=u[0];for(const x of u)if(bytes>=x[1])[un,dv]=x;
+  $('nout').textContent=`${n} qubits → ${amps.toLocaleString('en-US')} amplitudes\nstate-vector memory ≈ ${(bytes/dv).toPrecision(3)} ${un}${n>45?'\n⚠️ beyond any classical state-vector simulator':''}`;
+}
+$('nq').addEventListener('input',drawGrowth);
+
+// ---------- 00.5 Born rule ----------
+function runShots(){
+  const t=rad(+$('bt').value),p0=Math.cos(t/2)**2,N=+$('bn').value;let n0=0;for(let i=0;i<N;i++)if(Math.random()<p0)n0++;
+  const f0=n0/N,f1=1-f0,z=f0-f1,se=Math.sqrt(Math.max(0,1-z*z)/N);
+  bars($('bbars'),[['ideal P(0)',p0,'rgba(79,209,197,.35)'],['measured 0',f0,'#4fd1c5',`${n0}`],['ideal P(1)',1-p0,'rgba(246,173,85,.35)'],['measured 1',f1,'#f6ad55',`${N-n0}`]]);
+  $('bout').textContent=`amplitudes: α = ${Math.cos(t/2).toFixed(3)}, β = ${Math.sin(t/2).toFixed(3)}\nBorn rule:  P(0) = α² = ${p0.toFixed(3)}, P(1) = β² = ${(1-p0).toFixed(3)}\nideal ⟨Z⟩ = ${(2*p0-1).toFixed(3)}   estimate from ${N} shots = ${z.toFixed(3)} ± ${se.toFixed(3)}`;
+}
+$('brun').onclick=runShots;['bt','bn'].forEach(i=>$(i).addEventListener('input',runShots));
+function drawInterf(){const p=rad(+$('ip').value);$('ipv').textContent=$('ip').value+'°';const p0=Math.cos(p/2)**2;bars($('ibars'),[['P(0)',p0,'#4fd1c5'],['P(1)',1-p0,'#f6ad55']])}
+$('ip').addEventListener('input',drawInterf);
+
+drawComplex();drawVec();drawGates();drawTensor();drawGrowth();runShots();drawInterf();
+</script>
+</body>
+</html>

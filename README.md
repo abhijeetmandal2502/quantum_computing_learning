@@ -8,7 +8,7 @@ My end-to-end journey learning **quantum computing for AI/ML**, from scratch to 
 
 | # | Chapter | Status | Infographic |
 |---|---|---|---|
-| 00 | [Prerequisites — Math & Python Toolkit](chapters/00-prerequisites-math-python-toolkit/) | ⬜ | — |
+| 00 | [Prerequisites — Math & Python Toolkit](chapters/00-prerequisites-math-python-toolkit/) | 🟨 | [view](chapters/00-prerequisites-math-python-toolkit/infographic.html) |
 | 01 | [Why Quantum? From Classical Bits to Quantum Information](chapters/01-why-quantum-from-classical-bits/) | ⬜ | — |
 | 02 | [Qubits & Quantum States](chapters/02-qubits-quantum-states/) | ⬜ | — |
 | 03 | [Quantum Gates & Circuits](chapters/03-quantum-gates-circuits/) | ⬜ | — |

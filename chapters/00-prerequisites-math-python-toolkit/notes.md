@@ -1,89 +1,26 @@
 # Notes — Chapter 00: Prerequisites — Math & Python Toolkit
 
-> Fill each section as you study. Keep: key idea, math, code snippet, gotchas.
+> One file per sub-chapter. Each covers: idea → math → code → gotchas → practice (with answers).
+> 🎨 Visual summary: [infographic.html](infographic.html) · 🐍 Runnable checks: [code/00_math_toolkit.py](code/00_math_toolkit.py)
 
-## 00.1 Complex numbers
+| # | Topic | File | One-line takeaway | Time |
+|---|---|---|---|---|
+| 00.1 | Complex numbers | [00_1_complex_numbers.md](00_1_complex_numbers.md) | Amplitude = size + phase; $\|z\|^2 = zz^*$ is the probability part | 1–2 days |
+| 00.2 | Vectors & inner products (+ Dirac bridge) | [00_2_vectors_inner_products.md](00_2_vectors_inner_products.md) | A state is a unit complex vector; $\langle u\|v\rangle$ conjugates the first vector | 2 days |
+| 00.3 | Matrices: unitary, Hermitian, eigen | [00_3_matrices_unitary_hermitian.md](00_3_matrices_unitary_hermitian.md) | Gates are unitary ($U^\dagger U=I$); observables are Hermitian; outcomes are eigenvalues | 2–3 days |
+| 00.4 | Tensor products | [00_4_tensor_products.md](00_4_tensor_products.md) | n qubits → $2^n$ amplitudes; non-factorable states are entangled | 1 day |
+| 00.5 | Probability & Born rule | [00_5_probability_born_rule.md](00_5_probability_born_rule.md) | $P(x)=\|c_x\|^2$; you only get shots, error ~ $1/\sqrt N$ | ½ day |
+| 00.6 | Python + NumPy for QC | [code/00_math_toolkit.py](code/00_math_toolkit.py) | 1-qubit state-vector simulator + checks for every formula | — |
 
-**Key idea:**
+## Suggested order
+00.1 → 00.2 → start **02.1–02.2** (Dirac notation & the qubit) → 00.3 → 00.4 → 00.5 → run the code.
 
-**Math / formulas:**
+## How to use
+1. Read the sub-chapter file, then play with the matching section of the infographic.
+2. Do the practice questions before opening the answers.
+3. Run `python code/00_math_toolkit.py` and change numbers to test yourself.
+4. Tick the sub-chapter in [README.md](README.md) when done.
 
-**Code:**
-```python
-
-```
-
-**Gotchas / questions:**
-
-## 00.2 Linear algebra I
-
-**Key idea:**
-
-**Math / formulas:**
-
-**Code:**
-```python
-
-```
-
-**Gotchas / questions:**
-
-## 00.3 Linear algebra II
-
-**Key idea:**
-
-**Math / formulas:**
-
-**Code:**
-```python
-
-```
-
-**Gotchas / questions:**
-
-## 00.4 Tensor (Kronecker) products
-
-**Key idea:**
-
-**Math / formulas:**
-
-**Code:**
-```python
-
-```
-
-**Gotchas / questions:**
-
-## 00.5 Probability refresher
-
-**Key idea:**
-
-**Math / formulas:**
-
-**Code:**
-```python
-
-```
-
-**Gotchas / questions:**
-
-## 00.6 Python + NumPy for QC
-
-**Key idea:**
-
-**Math / formulas:**
-
-**Code:**
-```python
-
-```
-
-**Gotchas / questions:**
-
-## Summary & takeaways
-
-- 
-
-## References
-
+## My notes / questions
+<!-- Add your own insights and open questions here as you study -->
 - 
