@@ -41,6 +41,7 @@ Foundations         Core QC              Quantum ML               Production & F
 
 🎯 **Goal:** Build the math and coding base every later chapter leans on.
 
+- **00.0 Foundations** — Symbols cheat-sheet, linear algebra from zero (vectors, matrices, Ax), activation functions & where they're used
 - **00.1 Complex numbers** — Rectangular/polar form, conjugates, Euler's formula e^{iθ}, modulus & phase
 - **00.2 Linear algebra I** — Vectors, inner/outer products, norms, orthonormal bases
 - **00.3 Linear algebra II** — Matrices, eigenvalues/eigenvectors, unitary & Hermitian matrices

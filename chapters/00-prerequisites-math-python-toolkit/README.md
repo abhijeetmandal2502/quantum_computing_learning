@@ -6,6 +6,7 @@
 
 ## Sub-chapters
 
+- [ ] **00.0 Foundations** — Symbols cheat-sheet, linear algebra from zero (vectors, matrices, Ax), activation functions & where they're used
 - [ ] **00.1 Complex numbers** — Rectangular/polar form, conjugates, Euler's formula e^{iθ}, modulus & phase
 - [ ] **00.2 Linear algebra I** — Vectors, inner/outer products, norms, orthonormal bases
 - [ ] **00.3 Linear algebra II** — Matrices, eigenvalues/eigenvectors, unitary & Hermitian matrices
@@ -23,9 +24,11 @@
 |---|---|
 | `README.md` | This overview + progress checklist |
 | `notes.md` | Index of sub-chapter notes |
+| `00_0a_…` → `00_0c_…md` | Foundations: symbols, linear algebra basics, activations |
 | `00_1_…` → `00_5_…md` | One notes file per sub-chapter |
-| `infographic.html` | Interactive visual summary of 00.1–00.5 |
+| `infographic.html` | Interactive visual summary of 00.0–00.5 |
+| `code/00_0_foundations.py` | Checks for linear algebra basics + activations + quantum neuron |
 | `code/00_math_toolkit.py` | Runnable checks + 1-qubit simulator |
 | `assets/` | Images, diagrams, exports |
 
-> Sub-chapters are ticked when **you** finish studying them — material for 00.1–00.6 is ready.
+> Sub-chapters are ticked when **you** finish studying them — material for 00.0–00.6 is ready.
