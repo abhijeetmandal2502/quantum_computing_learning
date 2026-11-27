@@ -31,6 +31,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 quantum-ai-ml-e2e/
 ├── README.md            # progress tracker
 ├── CURRICULUM.md        # full chapter + sub-chapter guide
+├── CLAUDE.md            # instructions for Claude (workflow, infographic rules)
 ├── requirements.txt
 └── chapters/
     └── NN-chapter-name/
